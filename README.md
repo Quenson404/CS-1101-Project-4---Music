@@ -2,6 +2,7 @@
 An interactive program which recommends their possible new favorite song for the user after having a ‘conversation’ with them through an UI interface. The UI interface will code for specific pathways, eventually providing the user with a song they would like based on their preferences (music genre, song length, frequency, tempo, etc.). The UI interface accesses an online music database that contains information about a song, like the tempo, frequency, genre, and more. Our code will narrow down the song choice of our user by finding a close match to the users’ inputs. Our program will have long term storage in the form of files that will keep the users recommended songs, allowing for continuous use of our program that returns unique songs.  
 
 Breakdown of the project:  
+
   "Must have":  
     Storage what has been already recommended to the user, so the program doesn’t recommend it again. Recommend the user an album based on (ex. a parameter, or weighted scores rating their preferences) loops that continue asking users for inputs with exceptions built inside that avoids raising an error and stops the program. The UI interface structure that is composed of loops will expect a tree structure behind the scenes and go through unique branches with each user. Correct (specific for each exception) exception handling that tells the user what went wrong/ what to do next 
   "Should have": 
