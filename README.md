@@ -12,6 +12,7 @@ Breakdown of the project:
     Time and Space complexity improvement in our codes. Using multiple music datasets.
     
 What each one wants & CAN DO 
+
   Mitchell: Constructing UI interface, with loops (while/for), that asks user for genre/ artist preference, using exceptions to guide the code further (exception with direct Error statement, opening/closing data base with music artist, genre, etc.
   Quenson: Preference matching our recommendation system: including weighing and rating the user’s specific interest in different areas and deciding how that will ultimately affect the output.  
   Laura: Ensuring that the songs recommended once are not repeated to the same user by using a txt file that keeps the full name of the user and the songs recommended to him. Collaborating in the construction of the UI interface through the connection of the database with the user’s preference and process of match. 
