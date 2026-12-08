@@ -8,7 +8,7 @@ class Recommender:
     """Holds many Song objects and recommends songs that match a user's preferences."""
 
     def __init__(self, rows):
-        """Clean the data, build Song objects from the dataset rows and group them by genre."""
+        """Extract useful data, build Song objects from the dataset rows, and group them by genre."""
         self.by_genre = {}
         for row in rows:
             if type(row["track_name"]) != str or type(row["artists"]) != str or type(row["album_name"]) != str:
@@ -28,3 +28,38 @@ class Recommender:
         """Return a list of valid music genre appeared."""
         return list(self.by_genre.keys())
 
+    def match_rate(self, song, preferences):
+        """Return a weighted match rate (0 to 1) between a song and the preferences."""
+        tempo_diff = abs(song.tempo - preferences["tempo"]) / TEMPO_RANGE
+        duration_diff = abs(song.duration_ms - preferences["duration_ms"]) / DURATION_RANGE
+        instr_diff = abs(song.instrumentalness - preferences["instrumentalness"])
+        return 0.4 * tempo_diff + 0.2 * duration_diff + 0.4 * instr_diff
+
+    def recommend(self, genre, preferences, already_heard, how_many=5):
+        """Return a list of Song objects from the genre that best match preferences.
+        Songs whose 'track_name's are in already_heard are skipped.
+        Raise ValueError if the genre is unknown or no songs are left.
+        """
+        if genre not in self.by_genre:
+            raise ValueError("Unknown genre: " + genre)
+
+        scored = []
+        seen = set()
+        for song in self.by_genre[genre]:
+            key = song.track_name + " by " + song.artists
+            if song.track_name in already_heard or key in seen:
+                continue
+            seen.add(key)
+            scored.append((self.match_rate(song, preferences), -song.popularity, len(scored), song))
+
+        if len(scored) == 0:
+            raise ValueError("No new songs left in this genre.")
+
+        scored.sort()
+        top_ten_match= scored[:10]
+        exact_num_of_wanted_songs= min(how_many, len(top_ten_match))
+        chosen = random.sample(top_ten_match, exact_num_of_wanted_songs)
+        results = []
+        for item in chosen:
+            results.append(item[3])
+        return results
