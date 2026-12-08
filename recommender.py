@@ -24,9 +24,11 @@ class Recommender:
                 self.by_genre[song.genre] = []
             self.by_genre[song.genre].append(song)
 
+
     def get_genres(self):
         """Return a list of valid music genre appeared."""
         return list(self.by_genre.keys())
+
 
     def match_rate(self, song, preferences):
         """Return a weighted match rate (0 to 1) between a song and the preferences."""
@@ -34,6 +36,7 @@ class Recommender:
         duration_diff = abs(song.duration_ms - preferences["duration_ms"]) / DURATION_RANGE
         instr_diff = abs(song.instrumentalness - preferences["instrumentalness"])
         return 0.4 * tempo_diff + 0.2 * duration_diff + 0.4 * instr_diff
+
 
     def recommend(self, genre, preferences, already_heard, how_many=5):
         """Return a list of Song objects from the genre that best match preferences.

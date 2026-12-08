@@ -1,14 +1,15 @@
 class Song:
     """Stores the information about one song."""
-    def __init__(self, artists, album_name, track_name, popularity, duration_ms, instrumentalness, tempo, track_genre):
+
+    def __init__(self, track_name, artists, album_name, genre, popularity, duration_ms, tempo, instrumentalness):
+        self.track_name = track_name
         self.artists = artists
         self.album_name = album_name
-        self.track_name = track_name
+        self.genre = genre
         self.popularity = popularity
         self.duration_ms = duration_ms
-        self.instrumentalness = instrumentalness
         self.tempo = tempo
-        self.genre = track_genre
+        self.instrumentalness = instrumentalness
 
 
     def __str__(self):
