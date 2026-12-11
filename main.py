@@ -25,6 +25,7 @@ try:
         print(song)
         unique_user_file = open(name_file, 'a')
         unique_user_file.write(f"{song.track_name}\n")
+        unique_user_file.close()
 
 except ValueError as error:
     print(error)

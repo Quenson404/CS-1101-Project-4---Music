@@ -10,6 +10,7 @@ class User:
         self.instrumentalness = 0
         self.genres = genres
         self.filename = ""
+        self.individual_file = ""
 
     def get_username(self):
         """Ask for the full name until the user types something."""
@@ -26,7 +27,7 @@ class User:
             elif username in used_usernames.read():
                 returning_user = input("""Ops, we've seen this username before! If that's you, type 'Yes', if it's not 
                  you, type 'No' """)
-                if returning_user == 'Yes':
+                if returning_user == 'Yes' or returning_user == "yes":
                     used_usernames.close()
                     used_usernames = open("recorded_usernames.txt", 'a')
                     self.username = username
@@ -45,9 +46,11 @@ class User:
 
     def get_filename(self):
         """Builds the file and the filename according to the username of the user."""
-        used_usernames = open("recorded_usernames.txt", 'r')
-        if self.username not in used_usernames.read():
-            used_usernames.close()
+        usernames_with_file = open("users_with_file.txt", 'a')
+        usernames_with_file.close()
+        usernames_with_file = open("users_with_file.txt", 'r')
+        if self.username not in usernames_with_file.read():
+            usernames_with_file.close()
             user_filename = self.username + ".txt"
             user_file = open(user_filename, 'a')
             user_file.write("========================================\n")
@@ -57,12 +60,16 @@ class User:
             user_file.write(f".・゜゜・ ♫ ・゜゜・.・゜゜・ ♫ ・゜゜・.\n")
             user_file.close()
             self.filename = user_filename
+            usernames_with_file = open("users_with_file.txt", 'a')
+            usernames_with_file.write(f"{self.username}\n")
             return self.filename
         else:
             user_filename = self.username + ".txt"
             self.filename = user_filename
-            used_usernames.close()
             return self.filename
+
+    def get_individual_file(self):
+
 
     def get_genre(self):
         """gets the users preferred genre"""
