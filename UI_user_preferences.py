@@ -88,7 +88,6 @@ class User:
             print(f"Ops, please input only 'yes or 'no'. ")
 
 
-
     def get_genre(self):
         """gets the users preferred genre"""
         print("Genres you can pick from:")
