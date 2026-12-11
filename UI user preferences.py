@@ -31,8 +31,8 @@ class User:
         while not valid:
             g = input(f'What is your preferred genre?: ')
             try:
-            if g in self.by_genre: # must include code that accesses the database that searches through accepted genres
-                valid = True
+                if g in self.by_genre: # must include code that accesses the database that searches through accepted genres
+                    valid = True
             except ValueError:
                 print(f'That was not a genre found in our dataset! Try again: ')
         return g
@@ -68,10 +68,10 @@ class User:
             try:
                 p = int(input(f'what is your preferred popularity?:'))
                 if p in self.all_popularities:
-                    valid = False
+                    valid = True
             except ValueError:
                 print(f'That was not a popularity! Please select a valid number between 0-100')
-    return p
+        return p
 
 
 
