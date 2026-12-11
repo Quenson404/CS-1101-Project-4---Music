@@ -24,7 +24,16 @@ class User:
             elif len(list(username)) < 5:
                 print("""Hey, your username is too short. Please create a username with at least 5 characters.  """)
             elif username in used_usernames.read():
-                print("""Ops, someone else got your username :( Please try another username!  """)
+                returning_user = input("""Ops, we've seen this username before! If that's you, type 'Yes', if it's not 
+                 you, type 'No' """)
+                if returning_user == 'Yes':
+                    used_usernames.close()
+                    used_usernames = open("recorded_usernames.txt", 'a')
+                    self.username = username
+                    used_usernames.close()
+                    return username
+                else:
+                    print("""Type another valid username: """)
             else:
                 used_usernames.close()
                 used_usernames = open("recorded_usernames.txt", 'a')
@@ -36,16 +45,24 @@ class User:
 
     def get_filename(self):
         """Builds the file and the filename according to the username of the user."""
-        user_filename = self.username + ".txt"
-        user_file = open(user_filename, 'a')
-        user_file.write("========================================\n")
-        user_file.write(f".・゜゜・ ♫ ・゜゜・.・゜゜・ ♫ ・゜゜・.\n")
-        user_file.write(f"Welcome to {self.username}'s song diary\n")
-        user_file.write(f"Check out every song we've picked for you!\n")
-        user_file.write(f".・゜゜・ ♫ ・゜゜・.・゜゜・ ♫ ・゜゜・.\n")
-        user_file.close()
-        self.filename = user_filename
-        return self.filename
+        used_usernames = open("recorded_usernames.txt", 'r')
+        if self.username not in used_usernames.read():
+            used_usernames.close()
+            user_filename = self.username + ".txt"
+            user_file = open(user_filename, 'a')
+            user_file.write("========================================\n")
+            user_file.write(f".・゜゜・ ♫ ・゜゜・.・゜゜・ ♫ ・゜゜・.\n")
+            user_file.write(f"Heeeeey {self.username}!! Welcome to your personal song diary\n")
+            user_file.write(f"Check out every song we've picked for you!\n")
+            user_file.write(f".・゜゜・ ♫ ・゜゜・.・゜゜・ ♫ ・゜゜・.\n")
+            user_file.close()
+            self.filename = user_filename
+            return self.filename
+        else:
+            user_filename = self.username + ".txt"
+            self.filename = user_filename
+            used_usernames.close()
+            return self.filename
 
     def get_genre(self):
         """gets the users preferred genre"""
@@ -99,7 +116,7 @@ class User:
     #                 valid = False
     #         except ValueError:
     #             print(f'That was not a popularity! Please select a valid number between 0-100')
-5    #     return p
+    #     return p
 
 # song = Song(["track_name"], ["artists"], ["album_name"],
 #                 ["track_genre"], ["popularity"],
