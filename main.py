@@ -17,13 +17,14 @@ user.get_genre()
 user.get_tempo()
 user.get_duration()
 user.get_vocals()
-user.get_filename()
+name_file = user.get_filename()
 
 heard = []   # Laura's txt file will go here later
 try:
     for song in rec.recommend(user.genre, user.get_prefs(), heard):
         print(song)
-        user_file.write(song)
+        unique_user_file = open(name_file, 'a')
+        unique_user_file.write(f"{song.track_name}\n")
 
 except ValueError as error:
     print(error)
