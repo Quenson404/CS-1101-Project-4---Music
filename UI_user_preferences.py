@@ -44,7 +44,7 @@ class User:
 
 
     def get_filename(self):
-        """Builds the file and the filename according to the username of the user."""
+        """Build the file and the filename according to the username of the user."""
         used_usernames = open("recorded_usernames.txt", 'r')
         if self.username not in used_usernames.read():
             used_usernames.close()
@@ -65,7 +65,7 @@ class User:
             return self.filename
 
     def get_genre(self):
-        """gets the users preferred genre"""
+        """Get the users preferred genre"""
         print("Genres you can pick from:")
         for genre in self.genres:
             print("  " + genre)
@@ -81,7 +81,7 @@ class User:
 
 
     def get_tempo(self):
-        """gets the users preferred tempo"""
+        """Get the users preferred tempo"""
         while True:
             try:
                 t = float(input("Preferred tempo in BPM (40-240)? "))
@@ -94,7 +94,7 @@ class User:
         self.filename = ""
 
     def get_duration(self):
-        """gets the users preferred duration"""
+        """Get the users preferred duration"""
         while True:
             try:
                 minutes = float(input("Preferred song length in minutes (1-10)? "))
