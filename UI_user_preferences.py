@@ -106,22 +106,6 @@ class User:
                 print("Please type a number between 1 and 10.")
 
 
-    # def get_popularity(self, p):
-    #     """gets the users preferred popularity"""
-    #     valid = False
-    #     while not valid:
-    #         try:
-    #             p = int(input(f'what is your preferred popularity?:'))
-    #             if p in self.all_popularities:
-    #                 valid = False
-    #         except ValueError:
-    #             print(f'That was not a popularity! Please select a valid number between 0-100')
-    #     return p
-
-# song = Song(["track_name"], ["artists"], ["album_name"],
-#                 ["track_genre"], ["popularity"],
-#             ["duration_ms"], ["tempo"], ["instrumentalness"])
-
     def get_vocals(self):
         """Ask whether the user wants vocals (0) or instrumental music (1)."""
         while True:
