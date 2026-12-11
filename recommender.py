@@ -35,8 +35,6 @@ class Recommender:
             self.all_tempos.append(song.tempo)
 
 
-
-
     def get_genres(self):
         """Return a list of valid music genre appeared."""
         return list(self.by_genre.keys())
