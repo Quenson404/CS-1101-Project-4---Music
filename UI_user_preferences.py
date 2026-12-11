@@ -54,12 +54,12 @@ class User:
     def get_genre(self):
         """gets the users preferred genre"""
         print("Genres you can pick from:")
-        for genre in self.genre:
+        for genre in self.genres:
             print("  " + genre)
         while True:
             try:
                 g = input("What is your preferred genre? ").strip().lower()
-                if g not in self.genre:
+                if g not in self.genres:
                     raise ValueError
                 self.genre = g
                 return g
@@ -123,11 +123,11 @@ class User:
             else:
                 print("Please type 1 or 2.")
 
-def get_prefs(self):
-    """Return the preferences as the dictionary that Recommender.recommend needs."""
-    return {"tempo": self.tempo,
-            "duration_ms": self.duration_ms,
-            "instrumentalness": self.instrumentalness}
+    def get_prefs(self):
+        """Return the preferences as the dictionary that Recommender.recommend needs."""
+        return {"tempo": self.tempo,
+                "duration_ms": self.duration_ms,
+                "instrumentalness": self.instrumentalness}
 
 
 
