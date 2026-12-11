@@ -13,16 +13,26 @@ class User:
 
     def get_username(self):
         """Ask for the full name until the user types something."""
+        used_usernames = open("recorded_usernames.txt", 'a')
+        used_usernames.close()
         while True:
-            username = input("""It's time to choose your username! A valid username should have at least 5 characters, including"
-                             "at least one upper-case character and at least one number.""").strip()
+            username = input("""It's time to choose your username! A valid username should have at least 5 characters.
+              """).strip()
+            used_usernames = open("recorded_usernames.txt", 'r')
             if username == "":
                 print("Please type a valid username.")
             elif len(list(username)) < 5:
-                print("""Hey, your username is too short. Please create a username with at least 5 characters.""")
+                print("""Hey, your username is too short. Please create a username with at least 5 characters.  """)
+            elif username in used_usernames.read():
+                print("""Ops, someone else got your username :( Please try another username!  """)
             else:
+                used_usernames.close()
+                used_usernames = open("recorded_usernames.txt", 'a')
                 self.username = username
+                used_usernames.write(f"{username}\n")
+                used_usernames.close()
                 return username
+
 
     def get_filename(self):
         """Builds the file and the filename according to the username of the user."""
@@ -89,7 +99,7 @@ class User:
     #                 valid = False
     #         except ValueError:
     #             print(f'That was not a popularity! Please select a valid number between 0-100')
-    #     return p
+5    #     return p
 
 # song = Song(["track_name"], ["artists"], ["album_name"],
 #                 ["track_genre"], ["popularity"],
