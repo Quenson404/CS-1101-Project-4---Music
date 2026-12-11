@@ -42,8 +42,9 @@ class User:
 
     def get_username(self):
         """Ask for the full name until the user types something."""
-        uppercase_characters = [ABCDEFGHIJKLMNOPQRSTUV]
-        numbers = [0123456789]
+        uppercase_characters = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P', 'Q',
+                                'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z']
+        numbers = [0,1,2,3,4,5,6,7,8,9]
         while True:
             username = input("""It's time to choose your username! A valid username should have at least 5 characters, including"
                              "at least one upper-case character and at least one number.""").strip()
