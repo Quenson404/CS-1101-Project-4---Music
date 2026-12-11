@@ -44,7 +44,7 @@ class User:
 
 
     def get_filename(self):
-        """Build the file and the filename according to the username of the user."""
+        """Builds the file and the filename according to the username of the user."""
         used_usernames = open("recorded_usernames.txt", 'r')
         if self.username not in used_usernames.read():
             used_usernames.close()
@@ -65,7 +65,7 @@ class User:
             return self.filename
 
     def get_genre(self):
-        """Get the users preferred genre"""
+        """gets the users preferred genre"""
         print("Genres you can pick from:")
         for genre in self.genres:
             print("  " + genre)
@@ -81,7 +81,7 @@ class User:
 
 
     def get_tempo(self):
-        """Get the users preferred tempo"""
+        """gets the users preferred tempo"""
         while True:
             try:
                 t = float(input("Preferred tempo in BPM (40-240)? "))
@@ -94,7 +94,7 @@ class User:
         self.filename = ""
 
     def get_duration(self):
-        """Get the users preferred duration"""
+        """gets the users preferred duration"""
         while True:
             try:
                 minutes = float(input("Preferred song length in minutes (1-10)? "))
@@ -105,6 +105,22 @@ class User:
             except ValueError:
                 print("Please type a number between 1 and 10.")
 
+
+    # def get_popularity(self, p):
+    #     """gets the users preferred popularity"""
+    #     valid = False
+    #     while not valid:
+    #         try:
+    #             p = int(input(f'what is your preferred popularity?:'))
+    #             if p in self.all_popularities:
+    #                 valid = False
+    #         except ValueError:
+    #             print(f'That was not a popularity! Please select a valid number between 0-100')
+    #     return p
+
+# song = Song(["track_name"], ["artists"], ["album_name"],
+#                 ["track_genre"], ["popularity"],
+#             ["duration_ms"], ["tempo"], ["instrumentalness"])
 
     def get_vocals(self):
         """Ask whether the user wants vocals (0) or instrumental music (1)."""
