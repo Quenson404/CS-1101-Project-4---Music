@@ -19,7 +19,7 @@ user.get_tempo()
 user.get_duration()
 user.get_vocals()
 
-heard = []   # Laura's txt history will go here later
+heard = []   # Laura's txt file will go here later
 try:
     for song in rec.recommend(user.genre, user.get_prefs(), heard):
         print(song)
