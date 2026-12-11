@@ -69,6 +69,23 @@ class User:
             return self.filename
 
     def get_individual_file(self):
+        """Prints the full user's file with all the past songs recommended"""
+        unique_file = input(f"Yay!!! Your songs have been saved to our database and now you "
+                            f"have your own song diary with all the songs we recommended to you. The best part: it"
+                            f"is updated every time you use the same username and receive songs recommendations. \n "
+                            f"Would you like to see your individual file now? Type 'Yes' or 'No'.")
+        if unique_file == 'yes' or unique_file == "Yes":
+            unique_user_diary = open(self.get_filename(), 'r')
+            for line in unique_user_diary.readlines():
+                print(line.strip())
+
+
+        elif unique_file == 'no' or unique_file == "No":
+            print(f"Okay! See you soon ;)")
+
+        else:
+            print(f"Ops, please input only 'yes or 'no'. ")
+
 
 
     def get_genre(self):
