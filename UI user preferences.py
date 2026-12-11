@@ -12,7 +12,7 @@ class User:
         self.popularity = p
         self.by_genre = byg # accessing dictionary with songs sorted by genre
         self.all_durations = ad # accessing list of all song durations
-        self.all_popularities = ap
+        self.all_popularity = ap
         self.all_tempos = at
 
 
@@ -31,28 +31,32 @@ class User:
         return n
 
     """gets the users preferred genre"""
-    def get_genre(self, g):
-        valid = False
-        while not valid:
-            g = input(f'What is your preferred genre?: ')
+    def get_genre(self):
+        print("Genres you can pick from:")
+        for genre in self.genre:
+            print("  " + genre)
+        while True:
             try:
-                if g in self.by_genre: # must include code that accesses the database that searches through accepted genres
-                    valid = True
+                g = input("What is your preferred genre? ").strip().lower()
+                if g not in self.genre:
+                    raise ValueError
+                self.genre = g
+                return g
             except ValueError:
-                print(f'That was not a genre found in our dataset! Try again: ')
-        return g
+                print("That genre is not in the list. Try again.")
 
     """gets the users preferred tempo"""
-    def get_tempo(self, t):
-        valid = False
-        while not valid:
+    def get_tempo(self):
+        while True:
             try:
-                t = float(input(f'What is your preferred tempo range?:')) # doing a tempo range??
-                if t in self.all_tempos: # must include code that accesses the database that searches through accepted tempos, could access through def get_genres(self) in recommender
-                    valid = True
+                t = float(input("Preferred tempo in BPM (40-240)? "))
+                if t < 40 or t > 240:
+                    raise ValueError
+                self.tempo = t
+                return t
             except ValueError:
-                print(f'That was not a valid tempo! Type again: ')
-        return t
+                print("Please type a number between 40 and 240.")
+
 
     """gets the users preferred duration"""
     def get_duration(self, d):
@@ -73,7 +77,7 @@ class User:
             try:
                 p = int(input(f'what is your preferred popularity?:'))
                 if p in self.all_popularities:
-                    valid = True
+                    valid = False
             except ValueError:
                 print(f'That was not a popularity! Please select a valid number between 0-100')
         return p
