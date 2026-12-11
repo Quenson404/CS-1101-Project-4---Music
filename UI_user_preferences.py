@@ -69,6 +69,7 @@ class User:
             return self.filename
 
 
+
     def get_individual_file(self):
         """Prints the full user's file with all the past songs recommended"""
         unique_file = input(f"Yay!!! Your songs have been saved to our database and now you "
