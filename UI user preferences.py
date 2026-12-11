@@ -60,15 +60,15 @@ class User:
 
     """gets the users preferred duration"""
     def get_duration(self, d):
-        valid = False
-        while not valid:
+        while True:
             try:
-                d = float(input(f'What is your preferred duration?: '))
-                if d in self.all_durations:
-                    valid = True
+                minutes = float(input("Preferred song length in minutes (1-10)? "))
+                if minutes < 1 or minutes > 10:
+                    raise ValueError
+                self.duration_ms = minutes * 60000
+                return self.duration_ms
             except ValueError:
-                print(f'That was not a duration! Please select a valid duration: ')
-        return d
+                print("Please type a number between 1 and 10.")
 
     """gets the users preferred popularity"""
     def get_popularity(self, p):
