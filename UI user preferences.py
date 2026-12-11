@@ -1,3 +1,5 @@
+from song_output import Song
+
 class User:
     """makes class for user preferences """
 
@@ -17,9 +19,9 @@ class User:
     """gets the users name"""
     def get_name(self, n):
         valid = False
+        n = input(f'What is your full name?: ')
         while not valid:
             try:
-                n = input(f'What is your name?: ')
                 valid = True
             except ValueError:
                 print(f'That was not a string! Try again.')
@@ -73,7 +75,9 @@ class User:
                 print(f'That was not a popularity! Please select a valid number between 0-100')
         return p
 
-
+song = Song(["track_name"], ["artists"], ["album_name"],
+                ["track_genre"], ["popularity"],
+            ["duration_ms"], ["tempo"], ["instrumentalness"])
 
 
 
