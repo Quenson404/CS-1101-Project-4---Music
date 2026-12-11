@@ -1,3 +1,7 @@
+
+user_filename =
+username_file = open()
+
 class Song:
     """Stores the information about one song."""
 
@@ -15,6 +19,7 @@ class Song:
     def __str__(self):
         """Present the song in a reader-friendly way."""
         minutes = round(self.duration_ms / 60000, 1)
-        return (f"{self.track_name} from {self.album_name} by {self.artists} is a {str(minutes)} minutes long song, "
-                f"with {round(self.tempo,1)} BPM.")
+        matched_song = f"{self.track_name} from {self.album_name} by {self.artists} is a {str(minutes)} minutes long song, with {round(self.tempo,1)} BPM."
+
+        return matched_song
 

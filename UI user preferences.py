@@ -25,6 +25,9 @@ class User:
                 valid = True
             except ValueError:
                 print(f'That was not a string! Try again.')
+        n_list = n.split(" ")
+        first_name = n_list[0]
+        last_name = n_list[-1]
         return n
 
     """gets the users preferred genre"""
