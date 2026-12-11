@@ -6,7 +6,7 @@ def main():
     df = load_spotify_dataset()
     rec = Recommender(df.to_dict("records"))
 
-    menu = [ "pop", "rock", "hip-hop", "jazz", "classical", "k-pop", "country", "r-n-b", "indie", "electronic"]
+    menu = ["pop", "rock", "hip-hop", "jazz", "classical", "k-pop", "country", "r-n-b", "indie", "electronic"]
 
     user = User(menu)
     user.get_username()
