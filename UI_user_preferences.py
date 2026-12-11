@@ -1,19 +1,5 @@
-
-
 class User:
     """makes class for user preferences """
-
-    # """stores a user and their music preferences """
-    # def __init__(self, n, g, t, d, p, byg, ad, ap, at): # might have too many attributes
-    #     self.name = n
-    #     self.genre = g
-    #     self.tempo = t
-    #     self.duration = d
-    #     self.popularity = p
-    #     self.by_genre = byg # accessing dictionary with songs sorted by genre
-    #     self.all_durations = ad # accessing list of all song durations
-    #     self.all_popularity = ap
-    #     self.all_tempos = at
 
     def __init__(self, genres):
         """genres is the list of genre names the user is allowed to pick."""
@@ -23,22 +9,6 @@ class User:
         self.duration_ms = 0
         self.instrumentalness = 0
         self.genres = genres
-
-
-
-    # def get_name(self):
-    #     """gets the users name"""
-    #     valid = False
-    #     n = input(f'What is your full name?: ')
-    #     while not valid:
-    #         try:
-    #             valid = True
-    #         except ValueError:
-    #             print(f'That was not a string! Try again.')
-    #     n_list = n.split(" ")
-    #     first_name = n_list[0]
-    #     last_name = n_list[-1]
-    #     return n
 
     def get_username(self):
         """Ask for the full name until the user types something."""
