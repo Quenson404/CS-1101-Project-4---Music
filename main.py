@@ -1,5 +1,4 @@
 from datasets import load_spotify_dataset
-
 from UI_user_preferences import User
 from recommender import Recommender
 
