@@ -15,7 +15,6 @@ class Song:
 
     def __str__(self):
         """Present the song in a reader-friendly way."""
-        if self.track_name in
         minutes = round(self.duration_ms / 60000, 1)
         matched_song = f"{self.track_name} from {self.album_name} by {self.artists} is a {str(minutes)} minutes long song, with {round(self.tempo,1)} BPM."
 
