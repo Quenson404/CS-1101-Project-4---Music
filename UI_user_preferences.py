@@ -40,15 +40,27 @@ class User:
     #     last_name = n_list[-1]
     #     return n
 
-    def get_name(self):
+    def get_username(self):
         """Ask for the full name until the user types something."""
+        uppercase_characters = [ABCDEFGHIJKLMNOPQRSTUV]
+        numbers = [0123456789]
         while True:
-            name = input("What is your full name? ").strip()
-            if name == "":
-                print("Please type your name.")
+            username = input("""It's time to choose your username! A valid username should have at least 5 characters, including"
+                             "at least one upper-case character and at least one number.""").strip()
+            if username == "":
+                print("Please type a valid username.")
+            elif len(username) < 5:
+                print("""Hey, your username is too short. Please create a username with at least 5 characters.""")
+            elif uppercase_characters not in username:
+                print("""Sorry, you don't have an uppercase character in your username. Please write a username"
+                      "with at least one uppercase character.""")
+            elif numbers not in username:
+                print("""Ops, looks like you don't have a number in your username. Please create a username that
+                includes at least one number.""")
             else:
-                self.name = name
-                return name
+                self.name = username
+                return username
+
 
 
     def get_genre(self):

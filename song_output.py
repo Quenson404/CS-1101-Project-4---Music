@@ -1,7 +1,4 @@
 
-# user_filename =
-# username_file = open()
-
 class Song:
     """Stores the information about one song."""
 
