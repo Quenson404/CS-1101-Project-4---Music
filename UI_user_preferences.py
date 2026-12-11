@@ -9,6 +9,7 @@ class User:
         self.duration_ms = 0
         self.instrumentalness = 0
         self.genres = genres
+        self.filename = ""
 
     def get_username(self):
         """Ask for the full name until the user types something."""
@@ -34,13 +35,15 @@ class User:
 
     def get_filename(self):
         """Builds the file and the filename according to the username of the user."""
-        user_filename = username + ".txt"
+        user_filename = self.username + ".txt"
         user_file = open(user_filename, 'a')
-        user_file.write("========================================")
-        user_file.write(f".・゜゜・ ♫ ・゜゜・.・゜゜・ ♫ ・゜゜・.")
-        user_file.write(f"Welcome to {username}'s song diary")
-        user_file.write(f"every song we've picked for you")
-        user_file.write(f".・゜゜・ ♫ ・゜゜・.・゜゜・ ♫ ・゜゜・.")
+        user_file.write("========================================\n")
+        user_file.write(f".・゜゜・ ♫ ・゜゜・.・゜゜・ ♫ ・゜゜・.\n")
+        user_file.write(f"Welcome to {self.username}'s song diary\n")
+        user_file.write(f"Check out every song we've picked for you!\n")
+        user_file.write(f".・゜゜・ ♫ ・゜゜・.・゜゜・ ♫ ・゜゜・.\n")
+        user_file.close()
+        self.filename = user_filename
 
     def get_genre(self):
         """gets the users preferred genre"""
