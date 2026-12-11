@@ -3,7 +3,7 @@ class User:
 
     def __init__(self, genres):
         """genres is the list of genre names the user is allowed to pick."""
-        self.name = ""
+        self.username = ""
         self.genre = ""
         self.tempo = 0
         self.duration_ms = 0
@@ -29,10 +29,18 @@ class User:
                 print("""Ops, looks like you don't have a number in your username. Please create a username that
                 includes at least one number.""")
             else:
-                self.name = username
+                self.username = username
                 return username
 
-
+    def get_filename(self):
+        """Builds the file and the filename according to the username of the user."""
+        user_filename = username + ".txt"
+        user_file = open(user_filename, 'a')
+        user_file.write("========================================")
+        user_file.write(f".・゜゜・ ♫ ・゜゜・.・゜゜・ ♫ ・゜゜・.")
+        user_file.write(f"Welcome to {username}'s song diary")
+        user_file.write(f"every song we've picked for you")
+        user_file.write(f".・゜゜・ ♫ ・゜゜・.・゜゜・ ♫ ・゜゜・.")
 
     def get_genre(self):
         """gets the users preferred genre"""
@@ -61,8 +69,7 @@ class User:
                 return t
             except ValueError:
                 print("Please type a number between 40 and 240.")
-
-
+        self.filename = ""
 
     def get_duration(self):
         """gets the users preferred duration"""

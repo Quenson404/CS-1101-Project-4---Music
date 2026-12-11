@@ -12,15 +12,18 @@ menu = ["pop", "rock", "hip-hop", "jazz", "classical", "k-pop",
         "country", "r-n-b", "indie", "electronic"]
 
 user = User(menu)
-user.get_name()
+user.get_username()
 user.get_genre()
 user.get_tempo()
 user.get_duration()
 user.get_vocals()
+user.get_filename()
 
 heard = []   # Laura's txt file will go here later
 try:
     for song in rec.recommend(user.genre, user.get_prefs(), heard):
         print(song)
+        user_file.write(song)
+
 except ValueError as error:
     print(error)
