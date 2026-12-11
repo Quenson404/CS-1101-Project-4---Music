@@ -8,8 +8,12 @@ class Recommender:
     """Holds many Song objects and recommends songs that match a user's preferences."""
 
     def __init__(self, rows):
-        """Extract useful data, build Song objects from the dataset rows, and group them by genre."""
+        """Extract useful data, build Song objects from the dataset rows, and group them by genre/."""
         self.by_genre = {}
+        self.all_durations = []
+        self.all_popularities = [] #can this be a tuple?
+        self.all_tempos = []
+
         for row in rows:
             if type(row["track_name"]) != str or type(row["artists"]) != str or type(row["album_name"]) != str:
                 continue
@@ -22,7 +26,15 @@ class Recommender:
                         row["duration_ms"], row["tempo"], row["instrumentalness"])
             if song.genre not in self.by_genre:
                 self.by_genre[song.genre] = []
-            self.by_genre[song.genre].append(song)
+            self.by_genre[song.genre].append(song) #adds song(value) to respective genre (key)
+
+            self.all_durations.append(song.duration_ms)
+
+            self.all_popularities.append(song.popularity)
+
+            self.all_tempos.append(song.tempo)
+
+
 
 
     def get_genres(self):
