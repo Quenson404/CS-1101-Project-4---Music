@@ -2,7 +2,7 @@ class User:
     """makes class for user preferences """
 
     def __init__(self, genres):
-        """genres is the list of genre names the user is allowed to pick."""
+        """Genres is the list of genre names the user is allowed to pick."""
         self.username = ""
         self.genre = ""
         self.tempo = 0
@@ -11,6 +11,7 @@ class User:
         self.genres = genres
         self.filename = ""
         self.individual_file = ""
+
 
     def get_username(self):
         """Ask for the full name until the user types something."""
@@ -45,52 +46,42 @@ class User:
 
 
     def get_filename(self):
-        """Builds the file and the filename according to the username of the user."""
-        usernames_with_file = open("users_with_file.txt", 'a')
-        usernames_with_file.close()
-        usernames_with_file = open("users_with_file.txt", 'r')
-        if self.username not in usernames_with_file.read():
-            usernames_with_file.close()
-            user_filename = self.username + ".txt"
-            user_file = open(user_filename, 'a')
-            user_file.write("========================================\n")
-            user_file.write(f".・゜゜・ ♫ ・゜゜・.・゜゜・ ♫ ・゜゜・.\n")
-            user_file.write(f"Heeeeey {self.username}!! Welcome to your personal song diary\n")
-            user_file.write(f"Check out every song we've picked for you!\n")
-            user_file.write(f".・゜゜・ ♫ ・゜゜・.・゜゜・ ♫ ・゜゜・.\n")
-            user_file.close()
-            self.filename = user_filename
-            usernames_with_file = open("users_with_file.txt", 'a')
-            usernames_with_file.write(f"{self.username}\n")
-            return self.filename
-        else:
-            user_filename = self.username + ".txt"
-            self.filename = user_filename
-            return self.filename
-
+        """Build the file and the filename according to the username of the user."""
+        with open("users_with_file.txt", "a"):
+            pass
+        with open("users_with_file.txt", "r") as list_file:
+            users_with_file = list_file.read().split("\n")
+        self.filename = self.username + ".txt"
+        if self.username not in users_with_file:
+            with open(self.filename, "a") as user_file:
+                user_file.write("========================================\n")
+                user_file.write(f".・゜゜・ ♫ ・゜゜・.・゜゜・ ♫ ・゜゜・.\n")
+                user_file.write(f"Heeeeey {self.username}!! Welcome to your personal song diary\n")
+                user_file.write(f"Check out every song we've picked for you!\n")
+                user_file.write(f".・゜゜・ ♫ ・゜゜・.・゜゜・ ♫ ・゜゜・.\n")
+            with open("users_with_file.txt", "a") as list_file:
+                list_file.write(f"{self.username}\n")
+        return self.filename
 
 
     def get_individual_file(self):
-        """Prints the full user's file with all the past songs recommended"""
+        """Print the full user's file with all the past songs recommended."""
         unique_file = input(f"\nYay!!! Your songs have been saved to our database and now you "
                             f"have your own song diary with all the songs we recommended to you. \nThe best part: it"
                             f"is updated every time you use the same username and receive songs recommendations. \n"
                             f"Would you like to see your individual file now? Type 'Yes' or 'No'.")
         if unique_file == 'yes' or unique_file == "Yes":
-            unique_user_diary = open(self.get_filename(), 'r')
-            for line in unique_user_diary.readlines():
-                print(line.strip())
-
-
+            with open(self.get_filename(), 'r') as unique_user_diary:
+                for line in unique_user_diary:
+                    print(line.strip())
         elif unique_file == 'no' or unique_file == "No":
             print(f"Okay! See you soon ;)")
-
         else:
             print(f"Ops, please input only 'yes or 'no'. ")
 
 
     def get_genre(self):
-        """gets the users preferred genre"""
+        """Get the users preferred genre."""
         print("Genres you can pick from:")
         for genre in self.genres:
             print("  " + genre)
@@ -106,7 +97,7 @@ class User:
 
 
     def get_tempo(self):
-        """gets the users preferred tempo"""
+        """Get the users preferred tempo."""
         while True:
             try:
                 t = float(input("Preferred tempo in BPM (40-240)? "))
@@ -116,10 +107,10 @@ class User:
                 return t
             except ValueError:
                 print("Please type a number between 40 and 240.")
-        self.filename = ""
+
 
     def get_duration(self):
-        """gets the users preferred duration"""
+        """Get the users preferred duration."""
         while True:
             try:
                 minutes = float(input("Preferred song length in minutes (1-10)? "))
@@ -144,6 +135,7 @@ class User:
             else:
                 print("Please type 1 or 2.")
 
+
     def get_prefs(self):
         """Return the preferences as the dictionary that Recommender.recommend needs."""
         return {"tempo": self.tempo,
@@ -151,5 +143,28 @@ class User:
                 "instrumentalness": self.instrumentalness}
 
 
+    def get_heard_songs(self):
+        """Return the list of song names already saved in this user's file."""
+        heard = []
+        try:
+            with open(self.filename, "r", encoding="utf-8") as user_file:
+                for line in user_file:
+                    heard.append(line.strip())
+        except FileNotFoundError:
+            pass
+        return heard
 
 
+    def get_next_choice(self):
+        """Ask what to do next. If the answer is invalid, call itself again (recursion)."""
+        choice = input(
+            "\nWhat would you like to do next?\n"
+            "[1] Get 5 more songs with current preferences\n"
+            "[2] Change preferences and start over\n"
+            "[3] Quit\n"
+            "Enter 1, 2, or 3: "
+        ).strip()
+        if choice == "1" or choice == "2" or choice == "3":
+            return choice
+        print("Invalid choice, please enter 1, 2, or 3.")
+        return self.get_next_choice()

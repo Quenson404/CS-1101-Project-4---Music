@@ -1,4 +1,3 @@
-
 class Song:
     """Stores the information about one song."""
 
@@ -19,4 +18,3 @@ class Song:
         matched_song = f"{self.track_name} from {self.album_name} by {self.artists} is a {str(minutes)} minutes long song, with {round(self.tempo,1)} BPM."
 
         return matched_song
-
