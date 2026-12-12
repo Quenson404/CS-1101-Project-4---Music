@@ -1,8 +1,8 @@
 class User:
-    """makes class for user preferences """
+    """Makes class for user preferences."""
 
     def __init__(self, genres):
-        """Genres is the list of genre names the user is allowed to pick."""
+        """'Genres' is the list of genre names the user is allowed to pick."""
         self.username = ""
         self.genre = ""
         self.tempo = 0
@@ -17,17 +17,16 @@ class User:
         """Ask for the full name until the user types something."""
         used_usernames = open("recorded_usernames.txt", 'a')
         used_usernames.close()
+        print("It's time to choose your username! A valid username should have at least 5 characters.")
         while True:
-            username = input("""It's time to choose your username! A valid username should have at least 5 characters.
-              """).strip()
+            username = input("Username: ").strip()
             used_usernames = open("recorded_usernames.txt", 'r')
             if username == "":
                 print("Please type a valid username.")
             elif len(list(username)) < 5:
-                print("""Hey, your username is too short. Please create a username with at least 5 characters.  """)
+                print("Hey, your username is too short. Please create a username with at least 5 characters.")
             elif username in used_usernames.read():
-                returning_user = input("""Ops, we've seen this username before! If that's you, type 'Yes', if it's not 
-                 you, type 'No' """)
+                returning_user = input("Oops, we've seen this username before!\nIf that's you, type 'Yes', if it's not you, type 'No': ")
                 if returning_user == 'Yes' or returning_user == "yes":
                     used_usernames.close()
                     used_usernames = open("recorded_usernames.txt", 'a')
@@ -35,7 +34,7 @@ class User:
                     used_usernames.close()
                     return username
                 else:
-                    print("""Type another valid username: """)
+                    print("""Type another valid username.""")
             else:
                 used_usernames.close()
                 used_usernames = open("recorded_usernames.txt", 'a')
@@ -53,12 +52,8 @@ class User:
             users_with_file = list_file.read().split("\n")
         self.filename = self.username + ".txt"
         if self.username not in users_with_file:
-            with open(self.filename, "a") as user_file:
-                user_file.write("========================================\n")
-                user_file.write(f".・゜゜・ ♫ ・゜゜・.・゜゜・ ♫ ・゜゜・.\n")
-                user_file.write(f"Heeeeey {self.username}!! Welcome to your personal song diary\n")
-                user_file.write(f"Check out every song we've picked for you!\n")
-                user_file.write(f".・゜゜・ ♫ ・゜゜・.・゜゜・ ♫ ・゜゜・.\n")
+            with open(self.filename, "a"):
+                pass
             with open("users_with_file.txt", "a") as list_file:
                 list_file.write(f"{self.username}\n")
         return self.filename
@@ -67,17 +62,26 @@ class User:
     def get_individual_file(self):
         """Print the full user's file with all the past songs recommended."""
         unique_file = input(f"\nYay!!! Your songs have been saved to our database and now you "
-                            f"have your own song diary with all the songs we recommended to you. \nThe best part: it"
-                            f"is updated every time you use the same username and receive songs recommendations. \n"
-                            f"Would you like to see your individual file now? Type 'Yes' or 'No'.")
-        if unique_file == 'yes' or unique_file == "Yes":
-            with open(self.get_filename(), 'r') as unique_user_diary:
+                            f"have your own song diary with all the songs we recommended to you. \nThe best part: it "
+                            f"is updated every time you use the same username and receive songs recommendations.\n"
+                            f"\nWould you like to see your individual file now? Type 'Yes' or 'No': ").strip().lower()
+        if unique_file == "yes":
+            print("\nHere is your personal diary!\n")
+            print("========================================")
+            print(".・゜゜・ ♫ ・゜゜・.・゜゜・ ♫ ・゜゜・.")
+            print(f"Heeeeey {self.username}!! Welcome to your personal song diary.<3")
+            print("Check out every song we've picked for you!")
+            print(".・゜゜・ ♫ ・゜゜・.・゜゜・ ♫ ・゜゜・.")
+            with open(self.get_filename(), "r") as unique_user_diary:
                 for line in unique_user_diary:
                     print(line.strip())
-        elif unique_file == 'no' or unique_file == "No":
-            print(f"Okay! See you soon ;)")
+            print(".・゜゜・ ♫ ・゜゜・.・゜゜・ ♫ ・゜゜・.")
+            print(f"That's all for now, {self.username}! Come back soon for more songs!!")
+            print("========================================")
+        elif unique_file == "no":
+            print("Okay! See you soon ;)")
         else:
-            print(f"Ops, please input only 'yes or 'no'. ")
+            print("Oops, please input only 'yes' or 'no'.")
 
 
     def get_genre(self):
@@ -147,7 +151,7 @@ class User:
         """Return the list of song names already saved in this user's file."""
         heard = []
         try:
-            with open(self.filename, "r", encoding="utf-8") as user_file:
+            with open(self.filename, "r") as user_file:
                 for line in user_file:
                     heard.append(line.strip())
         except FileNotFoundError:
@@ -156,7 +160,7 @@ class User:
 
 
     def get_next_choice(self):
-        """Ask what to do next. If the answer is invalid, call itself again (recursion)."""
+        """Ask what to do next. If the answer is invalid, call itself again."""
         choice = input(
             "\nWhat would you like to do next?\n"
             "[1] Get 5 more songs with current preferences\n"

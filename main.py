@@ -22,6 +22,7 @@ def main():
     while running:
         try:
             songs = rec.recommend(user.genre, user.get_prefs(), heard)
+            print("\nFollowing are the five songs that you will probably like:")
             for song in songs:
                 print(song)
                 heard.append(song.track_name)

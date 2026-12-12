@@ -13,12 +13,11 @@ def match_rate(song, preferences):
 
 
 class Recommender:
-    """Holds many Song objects and recommends songs that match a user's preferences."""
+    """Hold many Song objects and recommends songs that match a user's preferences."""
 
     def __init__(self, rows):
-        """Extract useful data, build Song objects from the dataset rows, and group them by genre/."""
+        """Extract useful data, build Song objects from the dataset rows, and group them by genre."""
         self.by_genre = {}
-
         for row in rows:
             if type(row["track_name"]) != str or type(row["artists"]) != str or type(row["album_name"]) != str:
                 continue
@@ -46,7 +45,6 @@ class Recommender:
         """
         if genre not in self.by_genre:
             raise ValueError("Unknown genre: " + genre)
-
         scored = []
         seen = set()
         for song in self.by_genre[genre]:
@@ -55,10 +53,8 @@ class Recommender:
                 continue
             seen.add(key)
             scored.append((match_rate(song, preferences), -song.popularity, len(scored), song))
-
         if len(scored) == 0:
             raise ValueError("No new songs left in this genre.")
-
         scored.sort()
         top_ten_match= scored[:10]
         exact_num_of_wanted_songs= min(how_many, len(top_ten_match))
