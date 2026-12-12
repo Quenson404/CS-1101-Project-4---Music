@@ -166,8 +166,7 @@ class User:
             "[1] Get 5 more songs with current preferences\n"
             "[2] Change preferences and start over\n"
             "[3] Quit\n"
-            "Enter 1, 2, or 3: "
-        ).strip()
+            "Enter 1, 2, or 3: ").strip()
         if choice == "1" or choice == "2" or choice == "3":
             return choice
         print("Invalid choice, please enter 1, 2, or 3.")
