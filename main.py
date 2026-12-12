@@ -5,9 +5,7 @@ from recommender import Recommender
 def main():
     df = load_spotify_dataset()
     rec = Recommender(df.to_dict("records"))
-
     menu = ["pop", "rock", "hip-hop", "jazz", "classical", "k-pop", "country", "r-n-b", "indie", "electronic"]
-
     user = User(menu)
     user.get_username()
     user.get_genre()
@@ -15,9 +13,7 @@ def main():
     user.get_duration()
     user.get_vocals()
     name_file = user.get_filename()
-
     heard = user.get_heard_songs()
-
     running = True
     while running:
         try:
