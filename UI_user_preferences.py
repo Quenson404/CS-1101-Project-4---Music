@@ -26,7 +26,8 @@ class User:
             elif len(list(username)) < 5:
                 print("Hey, your username is too short. Please create a username with at least 5 characters.")
             elif username in used_usernames.read():
-                returning_user = input("Oops, we've seen this username before!\nIf that's you, type 'Yes', if it's not you, type 'No': ")
+                returning_user = input("Oops, we've seen this username before!"
+                                       "\nIf that's you, type 'Yes', if it's not you, type 'No': ")
                 if returning_user == 'Yes' or returning_user == "yes":
                     used_usernames.close()
                     used_usernames = open("recorded_usernames.txt", 'a')
